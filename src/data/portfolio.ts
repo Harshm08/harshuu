@@ -6,8 +6,9 @@ export const portfolioData: PortfolioData = {
   email: 'harsh.malakar822@gmail.com',
   phone: '+91 9165072008',
   location: 'Indore, Madhya Pradesh, India',
-  linkedin: 'https://linkedin.com/in/harsh-malakar',
+  linkedin: 'https://www.linkedin.com/in/harsh-malakar-09a349276/',
   github: '#',
+  resume: 'https://drive.google.com/file/d/1YEf3P6Eh1jVKa7HMLsn4x6iVSKrDgLDk/view?usp=drivesdk',
   skills: [
     { name: 'Excel', proficiency: 90 },
     { name: 'SQL/MySQL', proficiency: 85 },

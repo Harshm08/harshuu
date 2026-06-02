@@ -130,7 +130,7 @@ const Footer: React.FC = () => {
             </div>
 
             <a 
-              href="/assets/resume-harsh.pdf"
+              href={portfolioData.resume || '#'}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-muted hover:text-text transition-all duration-300 hover:-translate-y-0.5 text-[15px]"

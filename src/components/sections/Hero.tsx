@@ -156,7 +156,7 @@ const Hero: React.FC = () => {
               </motion.button>
               
               <motion.a 
-                href="/assets/resume-harsh.pdf"
+                href={portfolioData.resume || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.02 }}

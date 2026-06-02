@@ -35,6 +35,7 @@ export interface PortfolioData {
   location: string;
   linkedin: string;
   github: string;
+  resume?: string;
   skills: Skill[];
   projects: Project[];
   experience: Experience[];

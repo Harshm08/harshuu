@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import ThemeToggle from '../ui/ThemeToggle';
 import { useTheme } from '../../context/ThemeContext';
+import { portfolioData } from '../../data/portfolio';
 
 const navLinks = [
   { name: 'About', id: 'about' },
@@ -131,7 +132,7 @@ const Navbar: React.FC = React.memo(() => {
               <ThemeToggle />
 
               <motion.a
-                href="/assets/resume-harsh.pdf"
+                href={portfolioData.resume || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ y: -2 }}
@@ -206,7 +207,7 @@ const Navbar: React.FC = React.memo(() => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 20 }}
                 transition={{ delay: 0.1 + navLinks.length * 0.1 }}
-                href="/assets/resume-harsh.pdf"
+                href={portfolioData.resume || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsMobileMenuOpen(false)}
