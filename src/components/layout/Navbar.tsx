@@ -80,13 +80,13 @@ const Navbar: React.FC = React.memo(() => {
         } : undefined}
       >
         <div className="max-w-[1100px] mx-auto px-6 sm:px-8">
-          <div className="flex justify-between items-center h-16">
+          <div className="flex justify-between items-center h-20 md:h-24">
             {/* Left: Logo */}
             <div 
               className="flex items-center cursor-pointer group"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
-              <div className="h-9 md:h-10 flex items-center justify-center transition-transform group-hover:scale-105">
+              <div className="h-16 md:h-20 flex items-center justify-center transition-transform group-hover:scale-105">
                 <img 
                   src={isDark ? '/dark_mode_logo.png' : '/logo_light_mode.png'} 
                   alt="Harsh Malakar" 

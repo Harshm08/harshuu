@@ -63,8 +63,8 @@ const About: React.FC = () => {
   };
 
   return (
-    <section id="about" ref={sectionRef} className="py-24 max-w-[1100px] mx-auto px-6 sm:px-8 overflow-hidden">
-      <div className="flex flex-col lg:flex-row gap-16 lg:gap-12 items-center lg:items-stretch">
+    <section id="about" ref={sectionRef} className="py-12 sm:py-16 lg:py-20 max-w-[1100px] mx-auto px-6 sm:px-8 overflow-hidden">
+      <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center lg:items-stretch">
         
         {/* LEFT - Bio Text */}
         <motion.div 

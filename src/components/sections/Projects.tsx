@@ -107,7 +107,7 @@ const ProjectModal = ({ project, onClose }: { project: ProjectData | null, onClo
             }}
           >
             {/* Modal Header */}
-            <div className="flex justify-between items-start p-6 md:p-8 relative bg-gradient-to-b from-white/[0.02] to-transparent" style={{ borderBottom: '1px solid var(--color-divider)' }}>
+            <div className="flex justify-between items-start p-5 sm:p-6 md:p-8 relative bg-gradient-to-b from-white/[0.02] to-transparent" style={{ borderBottom: '1px solid var(--color-divider)' }}>
               <div className="absolute top-0 left-0 w-full h-1" style={{ backgroundColor: project.badgeColor }} />
               <div>
                 <div className="flex items-center gap-3 mb-3">
@@ -131,7 +131,7 @@ const ProjectModal = ({ project, onClose }: { project: ProjectData | null, onClo
             </div>
 
             {/* Modal Body (Scrollable) */}
-            <div className="overflow-y-auto p-6 md:p-8 custom-scrollbar">
+            <div className="overflow-y-auto p-5 sm:p-6 md:p-8 custom-scrollbar">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
                 
                 {/* Left Column */}
@@ -236,7 +236,7 @@ const Projects: React.FC = () => {
   };
 
   return (
-    <section id="projects" className="py-24 relative">
+    <section id="projects" className="py-12 sm:py-16 lg:py-20 relative">
       <div className="max-w-[1200px] mx-auto px-6 sm:px-8 relative z-10">
         
         {/* Section Header */}

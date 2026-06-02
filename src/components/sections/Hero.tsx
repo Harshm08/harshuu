@@ -3,46 +3,8 @@ import { motion } from 'framer-motion';
 import { ArrowDown, Download } from 'lucide-react';
 import { useTypewriter } from '../../hooks/useTypewriter';
 import { useCountUp } from '../../hooks/useCountUp';
+import { useTheme } from '../../context/ThemeContext';
 import { portfolioData } from '../../data/portfolio';
-
-const AnimatedText = ({ text }: { text: string }) => {
-  const letters = Array.from(text);
-  
-  const container = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.04, delayChildren: 0.3 },
-    },
-  };
-
-  const child = {
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { type: 'spring' as const, damping: 12, stiffness: 100 },
-    },
-    hidden: {
-      opacity: 0,
-      y: 20,
-    },
-  };
-
-  return (
-    <motion.div
-      className="flex flex-wrap bg-gradient-to-r from-accent to-cyan bg-clip-text text-transparent"
-      variants={container}
-      initial="hidden"
-      animate="visible"
-    >
-      {letters.map((letter, index) => (
-        <motion.span variants={child} key={index}>
-          {letter === ' ' ? '\u00A0' : letter}
-        </motion.span>
-      ))}
-    </motion.div>
-  );
-};
 
 interface StatBoxProps {
   value?: number;
@@ -53,6 +15,7 @@ interface StatBoxProps {
 }
 
 const StatBox = ({ value, textValue, suffix = '', label, delay }: StatBoxProps) => {
+  const { isDark } = useTheme();
   const [count, ref] = useCountUp({ end: value || 0, duration: 2500 });
   
   return (
@@ -60,26 +23,49 @@ const StatBox = ({ value, textValue, suffix = '', label, delay }: StatBoxProps) 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.6, ease: "easeOut" }}
-      className="rounded-xl p-5 flex flex-col items-center justify-center text-center backdrop-blur-sm transition-colors"
+      className="relative overflow-hidden rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center text-center backdrop-blur-md transition-all duration-300 border hover:-translate-y-1.5 cursor-default select-none group"
       style={{
-        border: '1px solid var(--color-card-border)',
-        backgroundColor: 'color-mix(in srgb, var(--color-surface) 50%, transparent)',
+        borderColor: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.08)',
+        backgroundColor: isDark ? 'rgba(17, 24, 39, 0.45)' : 'rgba(255, 255, 255, 0.75)',
+        boxShadow: isDark ? '0 4px 20px rgba(0, 0, 0, 0.2)' : '0 10px 30px -5px rgba(0, 0, 0, 0.04)'
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.borderColor = 'rgba(29, 78, 216, 0.35)';
+        e.currentTarget.style.boxShadow = isDark 
+          ? '0 10px 25px -5px rgba(29, 78, 216, 0.2), 0 0 15px rgba(29, 78, 216, 0.1)'
+          : '0 15px 30px -5px rgba(29, 78, 216, 0.12)';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.borderColor = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.08)';
+        e.currentTarget.style.boxShadow = isDark ? '0 4px 20px rgba(0, 0, 0, 0.2)' : '0 10px 30px -5px rgba(0, 0, 0, 0.04)';
       }}
     >
+      {/* Light card glow effect on hover */}
       <div 
-        className="text-3xl md:text-4xl font-display font-bold text-text mb-2" 
+        className="absolute inset-0 -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{
+          background: 'radial-gradient(120px circle at 50% 50%, rgba(29, 78, 216, 0.08), transparent 85%)'
+        }}
+      />
+
+      {/* Large Stats Numbers with premium gradient clip style */}
+      <div 
+        className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold mb-1 bg-gradient-to-r from-accent to-cyan bg-clip-text text-transparent transition-transform duration-300 group-hover:scale-105 leading-none" 
         ref={ref as unknown as React.RefObject<HTMLDivElement>}
       >
         {textValue ? textValue : <>{count}{suffix}</>}
       </div>
-      <div className="text-[11px] md:text-xs text-muted font-semibold uppercase tracking-widest">{label}</div>
+      <div className="text-[9.5px] md:text-[11px] text-muted font-bold uppercase tracking-widest transition-colors duration-300 group-hover:text-text">{label}</div>
     </motion.div>
   );
 };
 
 const Hero: React.FC = () => {
+  const { isDark } = useTheme();
+
+  // Continuous typewriter animation words specifically representing platform titles
   const { displayText, isDeleting } = useTypewriter({
-    words: ["SQL & Databases", "Power BI Dashboards", "Python Analytics", "Excel Reporting"],
+    words: ["Data Analyst", "SQL Developer", "Power BI Expert", "Python Analyst", "Excel Specialist"],
     typeSpeed: 80,
     deleteSpeed: 40,
     pauseDuration: 2000
@@ -88,76 +74,83 @@ const Hero: React.FC = () => {
   const handleScrollToProjects = () => {
     const projectsSection = document.getElementById('projects');
     if (projectsSection) {
-      const top = projectsSection.getBoundingClientRect().top + window.scrollY - 80;
+      const top = projectsSection.getBoundingClientRect().top + window.scrollY - 96;
       window.scrollTo({ top, behavior: 'smooth' });
     }
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center pt-20 overflow-hidden">
-      {/* Background Elements */}
+    <section id="hero" className="relative min-h-[90vh] md:min-h-screen flex items-center pt-24 sm:pt-28 overflow-hidden bg-navy">
+      {/* Background Glows */}
       <div className="absolute inset-0 bg-navy -z-20" />
       <div 
-        className="absolute inset-0 z-0 opacity-20 pointer-events-none"
+        className="absolute inset-0 z-0 opacity-[0.03] dark:opacity-[0.02] pointer-events-none"
         style={{
-          backgroundImage: `radial-gradient(var(--color-dot-pattern) 1px, transparent 1px)`,
-          backgroundSize: '40px 40px'
+          backgroundImage: `radial-gradient(var(--color-dot-pattern) 1.2px, transparent 1.2px)`,
+          backgroundSize: '32px 32px'
         }}
       />
-      <div className="absolute left-[-20%] top-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-[120px] pointer-events-none -z-10" style={{ backgroundColor: 'var(--color-glow-bg)' }} />
+      <div className="absolute left-[-15%] top-1/2 -translate-y-1/2 w-[550px] h-[550px] rounded-full blur-[130px] pointer-events-none -z-10" style={{ backgroundColor: 'var(--color-glow-bg)' }} />
 
-      <div className="max-w-[1100px] mx-auto px-6 sm:px-8 w-full relative z-10 py-12 md:py-0">
-        <div className="flex flex-col-reverse md:grid md:grid-cols-12 gap-12 md:gap-8 items-center">
+      <div className="max-w-[1100px] mx-auto px-6 sm:px-8 w-full relative z-10 py-10 md:py-0">
+        <div className="flex flex-col md:grid md:grid-cols-12 gap-8 md:gap-8 items-center">
           
-          {/* Left Column: Content */}
+          {/* Left Column: Core Content Dashboard */}
           <div className="md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left w-full">
             
-
-            {/* H1 Heading */}
-            <motion.h1 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="text-4xl sm:text-5xl lg:text-7xl font-display font-bold text-text leading-tight mb-2"
+            {/* Mobile Profile Avatar (Only visible on mobile/tablet viewports for space optimization) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.1, duration: 0.5 }}
+              className="block md:hidden w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-accent shadow-lg mb-6 flex-shrink-0 relative animate-float"
             >
-              Hi, I'm {portfolioData.name.split(' ')[0]} <br className="hidden md:block" />
-              <AnimatedText text="Data Analyst" />
-            </motion.h1>
-
-            {/* Typewriter Subtitle */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.5 }}
-              className="h-8 md:h-10 flex items-center justify-center md:justify-start text-lg sm:text-xl md:text-2xl text-muted font-medium mt-4 mb-6"
-            >
-              <span>I specialize in&nbsp;</span>
-              <span className="text-cyan">{displayText}</span>
-              <span className={`w-0.5 h-5 md:h-6 bg-cyan ml-1 ${isDeleting ? 'opacity-100' : 'animate-pulse'}`} />
+              <img 
+                src="/assets/harsh-photo.jpg" 
+                alt="Harsh Malakar" 
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=Harsh+Malakar&size=200&background=111827&color=f1f5f9';
+                }}
+              />
             </motion.div>
 
-            {/* Description */}
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
+            {/* H1 Heading - Typewriter runs directly inside the H1 title */}
+            <motion.h1 
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.5 }}
-              className="text-muted/90 text-base md:text-lg max-w-xl mb-10 leading-relaxed"
+              transition={{ delay: 0.2, duration: 0.6 }}
+              className="text-3xl sm:text-5xl lg:text-7xl font-display font-bold text-text leading-tight mb-4 min-h-[96px] sm:min-h-[130px] md:min-h-[155px] lg:min-h-[210px] flex flex-col items-center md:items-start select-none"
+            >
+              <span className="block mb-2 sm:mb-3">Hi, I'm {portfolioData.name.split(' ')[0]}</span>
+              <span className="bg-gradient-to-r from-accent to-cyan bg-clip-text text-transparent inline-flex items-center leading-none">
+                {displayText}
+                <span className={`w-[2.5px] sm:w-[4px] lg:w-[5px] h-7 sm:h-10 lg:h-16 bg-cyan ml-1.5 sm:ml-2.5 ${isDeleting ? 'opacity-100' : 'animate-pulse'}`} />
+              </span>
+            </motion.h1>
+
+            {/* Description Paragraph */}
+            <motion.p 
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+              className="text-muted/95 text-base sm:text-lg max-w-xl mb-8 sm:mb-10 leading-relaxed"
             >
               Transforming complex datasets into clear, actionable business insights that drive real decisions — one dashboard at a time.
             </motion.p>
 
-            {/* CTA Buttons */}
+            {/* CTA Buttons row */}
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.5 }}
-              className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
+              transition={{ delay: 0.5, duration: 0.6 }}
+              className="flex flex-col sm:flex-row items-center gap-3.5 sm:gap-4 w-full sm:w-auto"
             >
               <motion.button 
-                whileHover={{ scale: 1.03 }}
+                whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={handleScrollToProjects}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-accent text-white px-8 py-3.5 rounded-full font-medium hover:bg-blue-600 hover:shadow-[0_0_20px_rgba(29,78,216,0.4)] transition-all"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-accent text-white px-8 py-3.5 rounded-full font-medium hover:bg-blue-600 hover:shadow-[0_0_20px_rgba(29,78,216,0.35)] transition-all cursor-pointer"
               >
                 View My Work <ArrowDown size={18} />
               </motion.button>
@@ -166,7 +159,7 @@ const Hero: React.FC = () => {
                 href="/assets/resume-harsh.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.03 }}
+                whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className="w-full sm:w-auto flex items-center justify-center gap-2 border border-accent text-text px-8 py-3.5 rounded-full font-medium hover:bg-accent/10 transition-all"
               >
@@ -176,20 +169,20 @@ const Hero: React.FC = () => {
 
             {/* Stats Row */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-12 md:mt-16 w-full">
-              <StatBox value={3} suffix="+" label="Projects" delay={0.8} />
-              <StatBox value={2} suffix="+" label="Years Experience" delay={0.9} />
-              <StatBox value={4} suffix="" label="Tools Mastered" delay={1.0} />
-              <StatBox textValue="MCA" label="Degree" delay={1.1} />
+              <StatBox value={3} suffix="+" label="Projects" delay={0.6} />
+              <StatBox value={2} suffix="+" label="Years Experience" delay={0.7} />
+              <StatBox value={4} suffix="" label="Tools Mastered" delay={0.8} />
+              <StatBox textValue="MCA" label="Degree" delay={0.9} />
             </div>
 
           </div>
 
-          {/* Right Column: Photo */}
+          {/* Right Column: Desktop Conic-Gradient Photo Card (Hidden on mobile/tablet to fit maximum initial content) */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.4, duration: 0.7, type: "spring", stiffness: 100 }}
-            className="md:col-span-5 w-full max-w-[280px] md:max-w-md flex justify-center md:justify-end"
+            transition={{ delay: 0.3, duration: 0.7, type: "spring", stiffness: 90 }}
+            className="hidden md:flex md:col-span-5 w-full max-w-[280px] md:max-w-md justify-center md:justify-end"
           >
             {/* Gentle float animation wrapper */}
             <div className="animate-float w-full relative">
@@ -207,7 +200,6 @@ const Hero: React.FC = () => {
                     alt="Harsh Malakar" 
                     className="w-full h-full object-cover opacity-90 transition-opacity hover:opacity-100"
                     onError={(e) => {
-                      // Fallback if image is missing
                       (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=Harsh+Malakar&size=500&background=111827&color=f1f5f9';
                     }}
                   />

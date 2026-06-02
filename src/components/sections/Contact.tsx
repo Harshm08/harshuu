@@ -43,7 +43,7 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-surface/30">
+    <section id="contact" className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-surface/30">
       <div className="max-w-[1200px] mx-auto px-6 sm:px-8 relative z-10">
         
         {/* Section Header */}
