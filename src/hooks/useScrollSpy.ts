@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 
 /**
  * A hook that tracks scroll position and determines which section is currently active.
+ * Uses IntersectionObserver to avoid layout thrashing on scroll.
  * 
  * @param sectionIds - Array of section IDs to track.
  * @param offset - Offset from the top to consider a section active.
@@ -13,46 +14,32 @@ export const useScrollSpy = (sectionIds: string[], offset: number = 80): string 
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    let timeoutId: number | null = null;
-
-    const handleScroll = () => {
-      if (timeoutId) {
-        cancelAnimationFrame(timeoutId);
-      }
-
-      timeoutId = requestAnimationFrame(() => {
-        let currentActiveSection = '';
-        const scrollPosition = window.scrollY + offset + 10; // +10 for a slight buffer
-
-        for (const id of sectionIds) {
-          const element = document.getElementById(id);
-          if (element) {
-            const top = element.offsetTop;
-            const height = element.offsetHeight;
-
-            if (scrollPosition >= top && scrollPosition < top + height) {
-              currentActiveSection = id;
-            }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
           }
-        }
+        });
+      },
+      {
+        // Adjust the root margin so intersection triggers when the section crosses the offset line
+        rootMargin: `-${offset}px 0px -50% 0px`,
+        threshold: 0,
+      }
+    );
 
-        if (currentActiveSection && currentActiveSection !== activeSection) {
-          setActiveSection(currentActiveSection);
-        }
-      });
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    // Trigger once on mount to set initial state
-    handleScroll();
+    sectionIds.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) {
+        observer.observe(element);
+      }
+    });
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (timeoutId) {
-        cancelAnimationFrame(timeoutId);
-      }
+      observer.disconnect();
     };
-  }, [sectionIds, offset, activeSection]);
+  }, [sectionIds, offset]);
 
   return activeSection;
 };
